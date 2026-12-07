@@ -132,6 +132,7 @@ A skin can't make a stream 4K. What plays is decided by your add-on, your device
 - **My List:** long-press OK (or press **C** / **Menu**) on any title, then choose **Add to favourites**.
 - **Accent colour:** **Settings → Interface → Skin → Colours**. Choose from Crimson (default), Ocean, Emerald, Amber or Violet.
 - **Hide rows:** turn off **Top 10 rows** or **genre rows** in **Skin settings → Nocturne**.
+- **Intro:** when Kodi starts, Nocturne plays a 3-second logo animation, then opens Home. Press any button to skip it, or turn it off with **Skin settings → Nocturne → Play the intro when Kodi starts**. Kodi's own logo still shows first, while Kodi loads.
 
 ## Remote control tips
 
@@ -157,7 +158,9 @@ A skin can't make a stream 4K. What plays is decided by your add-on, your device
 
 Everything Kodi downloads lives in `repo/` and is built by `tools/release.py`. Don't edit `repo/` by hand.
 
-1. Change the skin in `skin.nocturne/`. The home screen, show page and welcome dialog are generated: edit `tools/build_xml.py`, not `Home.xml`, `Custom_1150_NocturneDetails.xml` or `Custom_1152_NocturneWelcome.xml`.
+1. Change the skin in `skin.nocturne/`. Some files are generated, so edit their generator instead:
+   - the home screen, show page and welcome dialog (`Home.xml`, `Custom_1150_NocturneDetails.xml`, `Custom_1152_NocturneWelcome.xml`): `tools/build_xml.py`;
+   - the startup intro (`Startup.xml`, `Custom_1154_NocturneIntro.xml` and `media/nc/intro/`): `tools/make_intro.py` (needs Pillow).
 2. Build the release with a higher version number and a changelog line:
    ```
    python3 tools/release.py --bump minor --notes "Added a Kids row"
@@ -191,6 +194,7 @@ The player icons in `skin.nocturne/media/nc/osd_*.png` are drawn by `tools/make_
 | `tools/release.py` | Builds a release. |
 | `tools/build_xml.py` | Generates the home screen, show page and welcome dialog XML. |
 | `tools/make_icons.py` | Draws the player icons. |
+| `tools/make_intro.py` | Draws the startup intro and writes its XML. |
 | `screenshots/` | Screenshots taken in Kodi 21. The titles shown are made-up test data. |
 
 ## Credits and licences

@@ -1,3 +1,7 @@
+[B]1.2.0[/B]
+- New: a short Nocturne intro plays when Kodi starts, then opens Home. Press any button to skip it.
+- Turn it off in Skin settings > Nocturne > Play the intro when Kodi starts.
+
 [B]1.1.0[/B]
 - Next-episode card: near the end of an episode Nocturne counts down and plays the next one. Uses the new Nocturne Helper add-on, which installs by itself.
 - New player screen: big title, progress bar with time left, and Play/Pause, Back 10s, Forward 10s, Next Episode, Choose Source, Audio, Subtitles and Settings buttons.

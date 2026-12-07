@@ -86,6 +86,12 @@
 					<onclick>SetProperty(nc.cmd,upnext_time,home)</onclick>
 					<enable>!Skin.HasSetting(nc.upnext_off) + System.AddonIsEnabled(service.nocturne)</enable>
 				</control>
+				<control type="radiobutton" id="644">
+					<label>Play the intro when Kodi starts</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(nc.intro_off)</selected>
+					<onclick>Skin.ToggleSetting(nc.intro_off)</onclick>
+				</control>
 				<control type="button" id="637">
 					<label>TMDb Helper settings (Trakt login, players)</label>
 					<include>DefaultSettingButton</include>

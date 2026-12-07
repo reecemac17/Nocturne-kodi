@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.nocturne" version="1.1.0" name="Nocturne" provider-name="Nocturne (built on Estuary by Team Kodi)">
+<addon id="skin.nocturne" version="1.2.0" name="Nocturne" provider-name="Nocturne (built on Estuary by Team Kodi)">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.themoviedb.helper" version="5.2.0"/>
@@ -25,7 +25,7 @@
 		<license>CC BY-SA 4.0, GNU GENERAL PUBLIC LICENSE Version 2.0</license>
 		<forum>https://github.com/reecemac17/Nocturne-kodi/issues</forum>
 		<source>https://github.com/reecemac17/Nocturne-kodi</source>
-		<news>v1.1.0: Next-episode card: near the end of an episode Nocturne counts down and plays the next one. Uses the new Nocturne Helper add-on, which installs by itself. New player screen: big title, progress bar with time left, and Play/Pause, Back 10s, Forward 10s, Next Episode, Choose Source, Audio, Subtitles and Settings buttons. Pause for a few seconds to see what you're watching, with the episode summary. Languages with other alphabets (Arabic, Chinese, Hebrew, Japanese, Korean and more) now switch Nocturne to a font that can show them. New settings in Skin settings &gt; Nocturne: the next-episode card, playing the next episode automatically, and when the card appears. Fixed: in pick-lists, the chosen item was red on red.</news>
+		<news>v1.2.0: New: a short Nocturne intro plays when Kodi starts, then opens Home. Press any button to skip it. Turn it off in Skin settings &gt; Nocturne &gt; Play the intro when Kodi starts.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
