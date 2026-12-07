@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Nocturne palette: near-black surfaces, crimson accent -->
+<colors>
+	<color name="primary_background">FF0A0A0B</color>
+	<color name="secondary_background">01000000</color>
+	<color name="dialog_tint">FF161618</color>
+	<color name="background">FF0A0A0B</color>
+	<color name="bg_image">FF909090</color>
+	<color name="bg_overlay">26FFFFFF</color>
+	<color name="black">FF000000</color>
+	<color name="white">FFF5F5F5</color>
+	<color name="grey">FF9A9A9E</color>
+	<color name="blue">FF8AB4F8</color>
+	<color name="red">FFE3142A</color>
+	<color name="button_focus">FFE3142A</color>
+	<color name="button_alt_focus">80E3142A</color>
+	<color name="text_shadow">40000000</color>
+	<color name="border_alpha">40FFFFFF</color>
+	<color name="disabled">40FFFFFF</color>
+	<color name="selected">FFE3142A</color>
+	<color name="invalid">FFFF3B30</color>
+	<!-- Nocturne home -->
+	<color name="nc_accent">FFE3142A</color>
+	<color name="nc_bg">FF0A0A0B</color>
+	<color name="nc_text">FFF5F5F5</color>
+	<color name="nc_dim">FFB3B3B8</color>
+	<color name="nc_faint">FF6E6E73</color>
+	<color name="nc_tile">FF1C1C1F</color>
+	<color name="nc_button">FFF5F5F5</color>
+	<color name="nc_button_alt">8C6D6D72</color>
+	<color name="nc_match">FF46D369</color>
+</colors>

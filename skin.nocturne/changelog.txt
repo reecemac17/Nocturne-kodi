@@ -1,0 +1,10 @@
+[B]1.0.1[/B]
+- Nocturne now installs from the Nocturne Repository, so new versions arrive automatically.
+- Fixed a missing dot in list headers (Sort by: Name · 1 / 20).
+
+[B]1.0.0[/B]
+- First release of Nocturne, a dark streaming-style home screen for Kodi 21 "Omega".
+- Home, TV Shows, Movies, My List and Add-ons tabs with artwork billboard and rows.
+- One-click playback through your own add-ons via TMDb Helper players.
+- Show pages with seasons, episodes, Continue/Play, Choose Source, Trailer and More Like This.
+- Built on Estuary by Team Kodi (CC BY-SA 4.0 / GPL-2.0). Font: Inter (SIL OFL 1.1).
