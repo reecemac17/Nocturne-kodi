@@ -5,6 +5,7 @@ Run:  python3 tools/build_xml.py skin.nocturne
 Rows, tabs and genres are defined in the tables below; edit them and re-run.
 """
 import os
+import re
 import sys
 
 SKIN = sys.argv[1] if len(sys.argv) > 1 else 'skin.nocturne'
@@ -1675,7 +1676,30 @@ def player_vars():
 		<value>Not set</value>
 	</variable>
 '''
+    out += '''	<variable name="NC_UpNextSecs">
+		<value condition="String.IsEmpty(Skin.String(nc.upnext_secs))">30 seconds</value>
+		<value>$INFO[Skin.String(nc.upnext_secs)] seconds</value>
+	</variable>
+'''
     return out
+
+
+PLAY_RE = re.compile(r'(\t*)<onclick( condition="[^"]*")?>RunScript\(plugin\.video\.themoviedb\.helper,play=([^<]*)\)</onclick>')
+
+
+def add_play_context(body):
+    """Before every TMDb Helper play, note what is being played for Nocturne Helper.
+
+    Nocturne Helper (service.nocturne) reads Window(Home).Property(nc.ctx) when the video
+    starts, so it knows the show, season and episode for the next-episode card.
+    """
+    def repl(m):
+        indent, cond, args = m.group(1), m.group(2) or '', m.group(3)
+        params = dict(a.split('=', 1) for a in args.split(',') if '=' in a)
+        params['play'] = args.split(',')[0]
+        ctx = '|'.join([params['play'], params.get('tmdb_id', ''), params.get('season', ''), params.get('episode', '')])
+        return f'{indent}<onclick{cond}>SetProperty(nc.ctx,{ctx},home)</onclick>\n{m.group(0)}'
+    return PLAY_RE.sub(repl, body)
 
 
 def main():
@@ -1688,6 +1712,7 @@ def main():
     vars_xml = home_vars().replace('</includes>\n', details_includes() + player_vars() + '</includes>\n')
     files['Includes_NocturneVars.xml'] = vars_xml
     for name, body in files.items():
+        body = add_play_context(body)
         with open(os.path.join(XML, name), 'w', encoding='utf-8') as f:
             f.write(body)
         print(f'wrote {name} ({body.count(chr(10))} lines)')

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Next-episode card, opened by Nocturne Helper (service.nocturne) near the end of an episode.
+     Text comes from Window(Home).Property(nc.next.*); control 3010 is the countdown bar. -->
+<window>
+	<defaultcontrol always="true">3001</defaultcontrol>
+	<depth>DepthOSD</depth>
+	<coordinates>
+		<left>950</left>
+		<top>723</top>
+	</coordinates>
+	<animation type="WindowOpen" reversible="false">
+		<effect type="fade" start="0" end="100" time="300"/>
+		<effect type="slide" start="140,0" end="0,0" time="450" tween="cubic" easing="out"/>
+	</animation>
+	<animation type="WindowClose" reversible="false">
+		<effect type="fade" start="100" end="0" time="220"/>
+		<effect type="slide" start="0,0" end="80,0" time="220" tween="cubic" easing="in"/>
+	</animation>
+	<controls>
+		<control type="image">
+			<left>-40</left>
+			<top>-26</top>
+			<width>970</width>
+			<height>317</height>
+			<texture border="60">nc/shadow.png</texture>
+		</control>
+		<control type="image">
+			<width>890</width>
+			<height>237</height>
+			<texture border="24" colordiffuse="F2141416">nc/rounded_lg.png</texture>
+		</control>
+		<control type="image">
+			<left>24</left>
+			<top>24</top>
+			<width>336</width>
+			<height>189</height>
+			<texture colordiffuse="nc_tile" diffuse="nc/mask_tile.png">colors/white.png</texture>
+		</control>
+		<control type="image">
+			<left>24</left>
+			<top>24</top>
+			<width>336</width>
+			<height>189</height>
+			<aspectratio>scale</aspectratio>
+			<texture background="true" diffuse="nc/mask_tile.png">$INFO[Window(Home).Property(nc.next.thumb)]</texture>
+		</control>
+		<control type="image">
+			<left>24</left>
+			<top>117</top>
+			<width>336</width>
+			<height>96</height>
+			<texture colordiffuse="B3000000" diffuse="nc/mask_tile.png">nc/grad_bottom.png</texture>
+		</control>
+		<control type="image">
+			<left>40</left>
+			<top>167</top>
+			<width>30</width>
+			<height>30</height>
+			<texture colordiffuse="nc_text">nc/icon_play.png</texture>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<top>165</top>
+			<width>264</width>
+			<height>34</height>
+			<font>nc_badge</font>
+			<textcolor>nc_text</textcolor>
+			<label>$INFO[Window(Home).Property(nc.next.label)]</label>
+		</control>
+		<control type="progress" id="3010">
+			<left>24</left>
+			<top>207</top>
+			<width>336</width>
+			<height>6</height>
+			<texturebg colordiffuse="40FFFFFF">colors/white.png</texturebg>
+			<midtexture colordiffuse="nc_accent">colors/white.png</midtexture>
+			<visible>String.IsEqual(Window(Home).Property(nc.next.autoplay),true)</visible>
+		</control>
+		<control type="label">
+			<left>384</left>
+			<top>26</top>
+			<width>480</width>
+			<height>30</height>
+			<font>nc_meta</font>
+			<textcolor>nc_accent</textcolor>
+			<label>$INFO[Window(Home).Property(nc.next.heading)]</label>
+		</control>
+		<control type="label">
+			<left>384</left>
+			<top>62</top>
+			<width>480</width>
+			<height>30</height>
+			<font>nc_small</font>
+			<textcolor>nc_dim</textcolor>
+			<label>$INFO[Window(Home).Property(nc.next.showtitle)]</label>
+		</control>
+		<control type="label">
+			<left>384</left>
+			<top>94</top>
+			<width>480</width>
+			<height>40</height>
+			<font>nc_row</font>
+			<textcolor>nc_text</textcolor>
+			<label>$INFO[Window(Home).Property(nc.next.title)]</label>
+		</control>
+		<control type="group">
+			<left>384</left>
+			<top>157</top>
+			<control type="button" id="3001">
+				<width>252</width>
+				<height>56</height>
+				<textoffsetx>58</textoffsetx>
+				<textwidth>180</textwidth>
+				<aligny>center</aligny>
+				<font>nc_button</font>
+				<textcolor>nc_text</textcolor>
+				<focusedcolor>FF0A0A0B</focusedcolor>
+				<label>$INFO[Window(Home).Property(nc.next.btn1)]</label>
+				<texturefocus border="12" colordiffuse="FFF5F5F5">nc/rounded.png</texturefocus>
+				<texturenofocus border="12" colordiffuse="nc_button_alt">nc/rounded.png</texturenofocus>
+				<onright>3002</onright>
+				<onleft>3002</onleft>
+			</control>
+			<control type="image">
+				<left>22</left>
+				<top>15</top>
+				<width>26</width>
+				<height>26</height>
+				<texture colordiffuse="nc_text">nc/icon_play.png</texture>
+				<visible>!Control.HasFocus(3001)</visible>
+			</control>
+			<control type="image">
+				<left>22</left>
+				<top>15</top>
+				<width>26</width>
+				<height>26</height>
+				<texture colordiffuse="FF0A0A0B">nc/icon_play.png</texture>
+				<visible>Control.HasFocus(3001)</visible>
+			</control>
+			<control type="button" id="3002">
+				<left>264</left>
+				<width>216</width>
+				<height>56</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>nc_button</font>
+				<textcolor>nc_text</textcolor>
+				<focusedcolor>FF0A0A0B</focusedcolor>
+				<label>$INFO[Window(Home).Property(nc.next.btn2)]</label>
+				<texturefocus border="12" colordiffuse="FFF5F5F5">nc/rounded.png</texturefocus>
+				<texturenofocus border="12" colordiffuse="nc_button_alt">nc/rounded.png</texturenofocus>
+				<onleft>3001</onleft>
+				<onright>3001</onright>
+			</control>
+		</control>
+	</controls>
+</window>

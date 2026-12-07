@@ -11,12 +11,13 @@ Nocturne gives Kodi the look of a modern streaming app:
 - a top bar with **Home · TV Shows · Movies · My List · Add-ons**;
 - rows of trending, popular, Top 10, new and top-rated titles.
 
-Selecting a movie starts it straight away through **your own add-on**. Selecting a show opens a show page with seasons, episodes and a **Play / Continue** button. Nocturne is built on Estuary (Kodi's default skin), so every settings screen, dialog and the video player work as normal.
+Selecting a movie starts it straight away through **your own add-on**. Selecting a show opens a show page with seasons, episodes and a **Play / Continue** button. While you watch, Nocturne shows its own player screen and counts down to the next episode. Nocturne is built on Estuary (Kodi's default skin), so every settings screen and dialog works as normal.
 
 ## Requirements
 
 - **Kodi 21 "Omega"** on Windows, macOS, Linux, Android TV / Google TV, Fire TV, NVIDIA Shield or Raspberry Pi.
 - **TMDb Helper**. Kodi installs it automatically from the official Kodi repository.
+- **Nocturne Helper**, a small background add-on for the next-episode card and other languages. Kodi installs it automatically from the Nocturne Repository.
 - At least one video add-on that works as a **TMDb Helper player**.
 - For 4K: a 4K TV, a 4K-capable device and roughly 25 Mbit/s or faster internet.
 
@@ -68,6 +69,49 @@ Set or change the defaults from the welcome screen or in **Skin settings → Noc
 
 **Prefer a details page before a movie plays?** Turn off **Skin settings → Nocturne → Play movies instantly when selected**.
 
+## While you watch
+
+![Nocturne player screen](screenshots/10-player.jpg)
+
+Press **OK** (or **Menu**) during playback to open the player screen: the show's logo or title, the episode, a progress bar with the time left and when it ends, and these buttons:
+
+| Button | What it does |
+|---|---|
+| Play / Pause | Pauses or resumes. |
+| Back 10 / Forward 10 | Jumps 10 seconds back or forward. |
+| Stop | Stops playback. |
+| **Next Episode** | Plays the next episode now. Shown for episodes started from Nocturne. |
+| **Choose Source** | Picks a different player/add-on for what's playing. |
+| Audio · Subtitles | Kodi's audio and subtitle settings: language, delay, download subtitles. |
+| Settings | Kodi's other player settings, such as video, bookmarks and playback speed. |
+
+Press **Up** to reach the progress bar, then **Left / Right** to skip back and forward.
+
+### Next episode
+
+![Next-episode card](screenshots/11-next-episode.jpg)
+
+Near the end of an episode, a card shows the next episode and counts down from 30 seconds. When it reaches zero, the next episode plays in your default TV player. Press **Play Now** to start it straight away, or **Watch Credits** to stay with the end of this one. After three episodes in a row have played by themselves, the card asks **Still watching?** and waits for you instead of playing.
+
+The card appears for episodes you start from Nocturne (or from the card itself). At the end of a season it offers the first episode of the next season. There's no card when the next episode hasn't aired yet.
+
+Change it in **Skin settings → Nocturne**:
+- **Show the next-episode card:** turn the card off completely.
+- **Play the next episode automatically:** off shows the card but never plays by itself.
+- **Show the card before the end:** 15, 30, 45, 60 or 90 seconds.
+
+### Paused
+
+![Pause screen](screenshots/12-paused.jpg)
+
+Leave a video paused for 5 seconds and Nocturne shows what you're watching, with the episode summary. It hides as soon as you press a button.
+
+## Other languages
+
+Nocturne's font (Inter) covers English, most European languages, Greek, Cyrillic and Vietnamese. If you set Kodi to a language with another alphabet, such as Arabic, Chinese, Hebrew, Japanese or Korean, Nocturne Helper switches **Settings → Interface → Skin → Fonts** to **Arial based**, a font that can show it. Kodi reloads the skin once when this happens. Switch Kodi back to a language Inter covers and the font switches back too.
+
+Kodi's own Arial font doesn't include Thai, Hindi or Sinhala, so some text in those languages may still show as boxes. Estuary has the same limit.
+
 ## Best quality, straight away
 
 A skin can't make a stream 4K. What plays is decided by your add-on, your device and your connection. These settings make the best stream start automatically, with no source list:
@@ -104,6 +148,9 @@ A skin can't make a stream 4K. What plays is decided by your add-on, your device
 | Selecting a movie shows a list of players | No default player is set yet. Choose one in **Skin settings → Nocturne**. |
 | It plays, but not in 4K | Check the add-on's quality settings and Kodi's display resolution (see above). The source may not exist in 4K. |
 | No updates arrive | Check **Settings → System → Add-ons → Updates**. If Nocturne came from an old zip, see [Updates](#updates). |
+| No next-episode card | Check **Add-ons → My add-ons → Services → Nocturne Helper** is installed and enabled, and that **Show the next-episode card** is on in **Skin settings → Nocturne**. The card only appears for episodes started from Nocturne, and only when TMDb lists a next episode that has aired. |
+| Two next-episode pop-ups | Another add-on (such as Up Next) shows its own. Turn one of them off. |
+| The font changed by itself | Your Kodi language uses an alphabet Nocturne's normal font can't show, see [Other languages](#other-languages). To keep the normal font anyway, set **Settings → Interface → Skin → Fonts** back to **Skin default**. Nocturne won't change it again for that language. |
 | Want the old look back | **Settings → Interface → Skin → Estuary**. |
 
 ## Releasing a new version (maintainers)
@@ -125,19 +172,25 @@ Everything Kodi downloads lives in `repo/` and is built by `tools/release.py`. D
 
 Every Kodi with the Nocturne Repository installed picks up the new version within a day, or at its next start. Kodi only updates when the version number goes up, so always use `--bump` for a real release.
 
+To change Nocturne Helper (the next-episode card and font switching), edit `service.nocturne/service.py` and run `python3 tools/release.py --addon service.nocturne --bump patch`. If the skin needs the new version, also raise the `service.nocturne` version in `skin.nocturne/addon.xml` and release the skin.
+
 To change the repository add-on itself (for example its address), edit `repository.nocturne/addon.xml` and run `python3 tools/release.py --addon repository.nocturne --bump patch`.
+
+The player icons in `skin.nocturne/media/nc/osd_*.png` are drawn by `tools/make_icons.py` (needs Pillow).
 
 ## What's in this repository
 
 | Path | What it is |
 |---|---|
 | `skin.nocturne/` | The skin's source. |
+| `service.nocturne/` | Nocturne Helper: the background add-on for the next-episode card and font switching. |
 | `repository.nocturne/` | The repository add-on that tells Kodi where to find updates. |
 | `repo/` | The files Kodi downloads: `addons.xml`, its checksum and the add-on zips. Built by `tools/release.py`. |
 | `repository.nocturne.zip` | The repository add-on's zip at a fixed address, for first-time installs. |
 | `index.html` | Download page, also readable by Kodi's File manager (served by GitHub Pages). |
 | `tools/release.py` | Builds a release. |
 | `tools/build_xml.py` | Generates the home screen, show page and welcome dialog XML. |
+| `tools/make_icons.py` | Draws the player icons. |
 | `screenshots/` | Screenshots taken in Kodi 21. The titles shown are made-up test data. |
 
 ## Credits and licences

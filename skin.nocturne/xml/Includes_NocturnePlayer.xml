@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Nocturne's video player overlay: used by DialogSeekBar.xml, VideoOSD.xml and VideoFullScreen.xml.
+     Live TV, games and music keep Estuary's original layouts. -->
+<includes>
+	<expression name="nc_osd">Window.IsActive(fullscreenvideo) + !VideoPlayer.Content(LiveTV) + !Player.HasGame</expression>
+	<expression name="nc_paused_info">Player.Paused + System.IdleTime(5) + !Player.Seeking + !Window.IsVisible(videoosd)</expression>
+
+	<variable name="NC_PlayerLogo">
+		<value condition="!String.IsEmpty(Player.Art(tvshow.clearlogo))">$INFO[Player.Art(tvshow.clearlogo)]</value>
+		<value>$INFO[Player.Art(clearlogo)]</value>
+	</variable>
+	<variable name="NC_PlayerTitle">
+		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle]</value>
+		<value>$INFO[VideoPlayer.Title]</value>
+	</variable>
+	<variable name="NC_PlayerSub">
+		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle) + !String.IsEmpty(VideoPlayer.Episode)">S$INFO[VideoPlayer.Season]:E$INFO[VideoPlayer.Episode]$INFO[VideoPlayer.Title,  ·  ,]</value>
+		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.Title]</value>
+		<value>$INFO[VideoPlayer.Year]$INFO[VideoPlayer.Genre,  ·  ,]</value>
+	</variable>
+	<variable name="NC_PlayerElapsed">
+		<value condition="Player.Seeking | Player.HasPerformedSeek(2) | Player.Forwarding | Player.Rewinding">$INFO[Player.SeekTime]</value>
+		<value>$INFO[Player.Time]</value>
+	</variable>
+	<variable name="NC_PlayPauseIcon">
+		<value condition="Player.Paused | Player.Forwarding | Player.Rewinding">nc/osd_play.png</value>
+		<value>nc/osd_pause.png</value>
+	</variable>
+
+	<!-- Title, progress bar and times. Shown whenever the seek bar is (OSD open, seeking, paused). -->
+	<include name="NC_PlayerBar">
+		<control type="group">
+			<visible>$EXP[nc_osd]</visible>
+			<control type="image">
+				<top>540</top>
+				<width>1920</width>
+				<height>540</height>
+				<texture colordiffuse="F2000000">nc/grad_bottom.png</texture>
+			</control>
+			<control type="image">
+				<left>90</left>
+				<top>700</top>
+				<width>520</width>
+				<height>140</height>
+				<aspectratio align="left" aligny="bottom">keep</aspectratio>
+				<texture>$VAR[NC_PlayerLogo]</texture>
+				<visible>!String.IsEmpty(Player.Art(tvshow.clearlogo)) | !String.IsEmpty(Player.Art(clearlogo))</visible>
+				<visible>!$EXP[nc_paused_info]</visible>
+				<animation effect="fade" time="300">VisibleChange</animation>
+			</control>
+			<control type="label">
+				<left>90</left>
+				<top>770</top>
+				<width>1300</width>
+				<height>70</height>
+				<aligny>bottom</aligny>
+				<font>nc_section</font>
+				<textcolor>nc_text</textcolor>
+				<label>$VAR[NC_PlayerTitle]</label>
+				<visible>String.IsEmpty(Player.Art(tvshow.clearlogo)) + String.IsEmpty(Player.Art(clearlogo))</visible>
+				<visible>!$EXP[nc_paused_info]</visible>
+				<animation effect="fade" time="300">VisibleChange</animation>
+			</control>
+			<control type="label">
+				<left>90</left>
+				<top>848</top>
+				<width>1300</width>
+				<height>36</height>
+				<font>nc_meta</font>
+				<textcolor>nc_dim</textcolor>
+				<label>$VAR[NC_PlayerSub]</label>
+				<visible>!$EXP[nc_paused_info]</visible>
+				<animation effect="fade" time="300">VisibleChange</animation>
+			</control>
+			<control type="progress">
+				<left>90</left>
+				<top>904</top>
+				<width>1740</width>
+				<height>6</height>
+				<info>Player.ProgressCache</info>
+				<texturebg colordiffuse="40FFFFFF">colors/white.png</texturebg>
+				<midtexture colordiffuse="40FFFFFF">colors/white.png</midtexture>
+			</control>
+			<control type="progress">
+				<left>90</left>
+				<top>904</top>
+				<width>1740</width>
+				<height>6</height>
+				<info>Player.Progress</info>
+				<texturebg colordiffuse="00FFFFFF">colors/white.png</texturebg>
+				<midtexture colordiffuse="nc_accent">colors/white.png</midtexture>
+			</control>
+			<control type="slider">
+				<left>77</left>
+				<top>894</top>
+				<width>1766</width>
+				<height>26</height>
+				<info>Player.SeekBar</info>
+				<texturesliderbar colordiffuse="00FFFFFF">nc/circle.png</texturesliderbar>
+				<textureslidernib colordiffuse="nc_accent">nc/circle.png</textureslidernib>
+				<textureslidernibfocus colordiffuse="nc_accent">nc/circle.png</textureslidernibfocus>
+				<visible>Player.SeekEnabled</visible>
+			</control>
+			<control type="label">
+				<left>90</left>
+				<top>924</top>
+				<width>400</width>
+				<height>34</height>
+				<font>nc_small</font>
+				<textcolor>nc_text</textcolor>
+				<label>$VAR[NC_PlayerElapsed]</label>
+			</control>
+			<control type="label">
+				<left>1030</left>
+				<top>924</top>
+				<width>800</width>
+				<height>34</height>
+				<align>right</align>
+				<font>nc_small</font>
+				<textcolor>nc_dim</textcolor>
+				<label>$INFO[Player.TimeRemaining,-,]$INFO[Player.FinishTime,   ·   Ends ,]</label>
+			</control>
+		</control>
+	</include>
+
+	<!-- Round icon button for the OSD. -->
+	<include name="NC_OSDIcon">
+		<param name="id"/>
+		<param name="icon"/>
+		<param name="onclick"/>
+		<param name="onleft"/>
+		<param name="onright"/>
+		<param name="visible">true</param>
+		<param name="settings">false</param>
+		<definition>
+			<control type="group" id="$PARAM[id]0">
+				<width>84</width>
+				<height>84</height>
+				<visible>$PARAM[visible]</visible>
+				<control type="button" id="$PARAM[id]">
+					<width>84</width>
+					<height>84</height>
+					<label></label>
+					<font></font>
+					<texturefocus colordiffuse="33FFFFFF">nc/circle.png</texturefocus>
+					<texturenofocus />
+					<onclick>$PARAM[onclick]</onclick>
+					<onclick condition="$PARAM[settings]">SetProperty(settingslist_header,$LOCALIZE[5],home)</onclick>
+					<onclick condition="$PARAM[settings]">ActivateWindow(1101)</onclick>
+					<onleft>$PARAM[onleft]</onleft>
+					<onright>$PARAM[onright]</onright>
+					<onup>5109</onup>
+					<ondown>noop</ondown>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>44</width>
+					<height>44</height>
+					<texture colordiffuse="nc_text">$PARAM[icon]</texture>
+					<animation effect="zoom" start="100" end="112" center="42,42" time="150" tween="cubic" easing="out" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- Labelled pill button for the OSD (Next Episode, Choose Source). -->
+	<include name="NC_OSDPill">
+		<param name="id"/>
+		<param name="width"/>
+		<param name="textwidth"/>
+		<param name="icon"/>
+		<param name="label"/>
+		<param name="onclick"/>
+		<param name="onleft"/>
+		<param name="onright"/>
+		<param name="visible">true</param>
+		<definition>
+			<control type="group" id="$PARAM[id]0">
+				<width>$PARAM[width]</width>
+				<height>84</height>
+				<visible>$PARAM[visible]</visible>
+				<control type="button" id="$PARAM[id]">
+					<top>12</top>
+					<width>$PARAM[width]</width>
+					<height>60</height>
+					<textoffsetx>62</textoffsetx>
+					<textwidth>$PARAM[textwidth]</textwidth>
+					<aligny>center</aligny>
+					<font>nc_button</font>
+					<textcolor>nc_text</textcolor>
+					<focusedcolor>FF0A0A0B</focusedcolor>
+					<label>$PARAM[label]</label>
+					<texturefocus border="12" colordiffuse="FFF5F5F5">nc/rounded.png</texturefocus>
+					<texturenofocus border="12" colordiffuse="nc_button_alt">nc/rounded.png</texturenofocus>
+					<onclick>$PARAM[onclick]</onclick>
+					<onleft>$PARAM[onleft]</onleft>
+					<onright>$PARAM[onright]</onright>
+					<onup>5109</onup>
+					<ondown>noop</ondown>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>27</top>
+					<width>30</width>
+					<height>30</height>
+					<texture colordiffuse="nc_text">$PARAM[icon]</texture>
+					<visible>!Control.HasFocus($PARAM[id])</visible>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>27</top>
+					<width>30</width>
+					<height>30</height>
+					<texture colordiffuse="FF0A0A0B">$PARAM[icon]</texture>
+					<visible>Control.HasFocus($PARAM[id])</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- Buttons and seek control (VideoOSD.xml). -->
+	<include name="NC_PlayerOSD">
+		<control type="group">
+			<visible>$EXP[nc_osd]</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<control type="button" id="5109">
+				<description>Seek with left/right</description>
+				<include>HiddenObject</include>
+				<onup>noop</onup>
+				<ondown>5100</ondown>
+				<onleft>StepBack</onleft>
+				<onright condition="!Player.Paused">StepForward</onright>
+				<onright condition="Player.Paused">PlayerControl(FrameAdvance(1))</onright>
+				<visible>Player.SeekEnabled</visible>
+			</control>
+			<control type="slider" id="5110">
+				<description>Mouse and touch seeking</description>
+				<left>77</left>
+				<top>890</top>
+				<width>1766</width>
+				<height>34</height>
+				<texturesliderbar colordiffuse="00FFFFFF">nc/circle.png</texturesliderbar>
+				<textureslidernib colordiffuse="00FFFFFF">nc/circle.png</textureslidernib>
+				<textureslidernibfocus colordiffuse="nc_accent">nc/circle.png</textureslidernibfocus>
+				<info>Player.Progress</info>
+				<action>seek</action>
+				<onup>5109</onup>
+				<ondown>5100</ondown>
+				<visible>Player.SeekEnabled + !Control.HasFocus(5109)</visible>
+			</control>
+			<control type="group">
+				<description>Highlighted nub while seeking with the remote</description>
+				<visible>Control.HasFocus(5109)</visible>
+				<control type="slider">
+					<left>72</left>
+					<top>889</top>
+					<width>1776</width>
+					<height>36</height>
+					<info>Player.SeekBar</info>
+					<texturesliderbar colordiffuse="00FFFFFF">nc/circle.png</texturesliderbar>
+					<textureslidernib colordiffuse="FFF5F5F5">nc/circle.png</textureslidernib>
+				</control>
+				<control type="label">
+					<left>90</left>
+					<top>852</top>
+					<width>1740</width>
+					<height>34</height>
+					<align>right</align>
+					<font>nc_small</font>
+					<textcolor>nc_dim</textcolor>
+					<label>◀  ▶  to skip</label>
+				</control>
+			</control>
+			<control type="grouplist" id="5100">
+				<left>74</left>
+				<top>966</top>
+				<width>700</width>
+				<height>84</height>
+				<orientation>horizontal</orientation>
+				<itemgap>8</itemgap>
+				<onleft>5200</onleft>
+				<onright>5200</onright>
+				<onup>5109</onup>
+				<include content="NC_OSDIcon">
+					<param name="id" value="5101"/>
+					<param name="onleft" value="5205"/>
+					<param name="onright" value="5102"/>
+					<param name="icon" value="$VAR[NC_PlayPauseIcon]"/>
+					<param name="onclick" value="PlayerControl(Play)"/>
+					<param name="visible" value="Player.PauseEnabled"/>
+				</include>
+				<include content="NC_OSDIcon">
+					<param name="id" value="5102"/>
+					<param name="onleft" value="5101"/>
+					<param name="onright" value="5103"/>
+					<param name="icon" value="nc/osd_back10.png"/>
+					<param name="onclick" value="Seek(-10)"/>
+					<param name="visible" value="Player.SeekEnabled"/>
+				</include>
+				<include content="NC_OSDIcon">
+					<param name="id" value="5103"/>
+					<param name="onleft" value="5102"/>
+					<param name="onright" value="5104"/>
+					<param name="icon" value="nc/osd_fwd10.png"/>
+					<param name="onclick" value="Seek(10)"/>
+					<param name="visible" value="Player.SeekEnabled"/>
+				</include>
+				<include content="NC_OSDIcon">
+					<param name="id" value="5104"/>
+					<param name="onleft" value="5103"/>
+					<param name="onright" value="5201"/>
+					<param name="icon" value="nc/osd_stop.png"/>
+					<param name="onclick" value="PlayerControl(Stop)"/>
+				</include>
+			</control>
+			<control type="grouplist" id="5200">
+				<right>74</right>
+				<top>966</top>
+				<width>1100</width>
+				<height>84</height>
+				<align>right</align>
+				<orientation>horizontal</orientation>
+				<itemgap>12</itemgap>
+				<onleft>5100</onleft>
+				<onright>5100</onright>
+				<onup>5109</onup>
+				<include content="NC_OSDPill">
+					<param name="id" value="5201"/>
+					<param name="onleft" value="5104"/>
+					<param name="onright" value="5202"/>
+					<param name="width" value="262"/>
+					<param name="textwidth" value="184"/>
+					<param name="icon" value="nc/osd_next.png"/>
+					<param name="label" value="Next Episode"/>
+					<param name="onclick" value="SetProperty(nc.cmd,playnext,home)"/>
+					<param name="visible" value="String.IsEqual(Window(Home).Property(nc.next.available),true)"/>
+				</include>
+				<include content="NC_OSDPill">
+					<param name="id" value="5202"/>
+					<param name="onleft" value="5201"/>
+					<param name="onright" value="5203"/>
+					<param name="width" value="290"/>
+					<param name="textwidth" value="212"/>
+					<param name="icon" value="nc/osd_source.png"/>
+					<param name="label" value="Choose Source"/>
+					<param name="onclick" value="SetProperty(nc.cmd,choosesource,home)"/>
+					<param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.cur.type))"/>
+				</include>
+				<include content="NC_OSDIcon">
+					<param name="id" value="5203"/>
+					<param name="onleft" value="5202"/>
+					<param name="onright" value="5204"/>
+					<param name="icon" value="nc/osd_audio.png"/>
+					<param name="onclick" value="ActivateWindow(osdaudiosettings)"/>
+				</include>
+				<include content="NC_OSDIcon">
+					<param name="id" value="5204"/>
+					<param name="onleft" value="5203"/>
+					<param name="onright" value="5205"/>
+					<param name="icon" value="nc/osd_subtitles.png"/>
+					<param name="onclick" value="ActivateWindow(osdsubtitlesettings)"/>
+				</include>
+				<include content="NC_OSDIcon">
+					<param name="id" value="5205"/>
+					<param name="onleft" value="5204"/>
+					<param name="onright" value="5101"/>
+					<param name="icon" value="nc/osd_settings.png"/>
+					<param name="onclick" value="SetProperty(settingslist_content,osd,home)"/>
+					<param name="settings" value="true"/>
+				</include>
+			</control>
+		</control>
+	</include>
+
+	<!-- "You're watching" screen after a few seconds of pause (DialogSeekBar.xml, which is open while paused). -->
+	<include name="NC_PausedInfo">
+		<control type="group">
+			<visible>$EXP[nc_osd] + $EXP[nc_paused_info]</visible>
+			<animation effect="fade" time="400">VisibleChange</animation>
+			<control type="image">
+				<width>1920</width>
+				<height>1080</height>
+				<texture colordiffuse="8C000000">colors/white.png</texture>
+			</control>
+			<control type="image">
+				<width>1300</width>
+				<height>1080</height>
+				<texture colordiffuse="CC000000">nc/grad_left.png</texture>
+			</control>
+			<control type="label">
+				<left>110</left>
+				<top>230</top>
+				<width>1000</width>
+				<height>40</height>
+				<font>nc_meta</font>
+				<textcolor>nc_dim</textcolor>
+				<label>You're watching</label>
+			</control>
+			<control type="image">
+				<left>110</left>
+				<top>280</top>
+				<width>560</width>
+				<height>150</height>
+				<aspectratio align="left" aligny="center">keep</aspectratio>
+				<texture>$VAR[NC_PlayerLogo]</texture>
+				<visible>!String.IsEmpty(Player.Art(tvshow.clearlogo)) | !String.IsEmpty(Player.Art(clearlogo))</visible>
+			</control>
+			<control type="label">
+				<left>110</left>
+				<top>310</top>
+				<width>1200</width>
+				<height>90</height>
+				<font>nc_hero_small</font>
+				<textcolor>nc_text</textcolor>
+				<label>$VAR[NC_PlayerTitle]</label>
+				<visible>String.IsEmpty(Player.Art(tvshow.clearlogo)) + String.IsEmpty(Player.Art(clearlogo))</visible>
+			</control>
+			<control type="label">
+				<left>110</left>
+				<top>450</top>
+				<width>1000</width>
+				<height>44</height>
+				<font>nc_row</font>
+				<textcolor>nc_text</textcolor>
+				<label>$VAR[NC_PlayerSub]</label>
+			</control>
+			<control type="textbox">
+				<left>110</left>
+				<top>506</top>
+				<width>900</width>
+				<height>180</height>
+				<font>nc_plot</font>
+				<textcolor>nc_dim</textcolor>
+				<label>$INFO[VideoPlayer.Plot]</label>
+			</control>
+		</control>
+	</include>
+</includes>

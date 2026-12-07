@@ -362,4 +362,8 @@
 		<value condition="!String.IsEmpty(Addon.SettingStr(plugin.video.themoviedb.helper,default_player_episodes))">Set</value>
 		<value>Not set</value>
 	</variable>
+	<variable name="NC_UpNextSecs">
+		<value condition="String.IsEmpty(Skin.String(nc.upnext_secs))">30 seconds</value>
+		<value>$INFO[Skin.String(nc.upnext_secs)] seconds</value>
+	</variable>
 </includes>

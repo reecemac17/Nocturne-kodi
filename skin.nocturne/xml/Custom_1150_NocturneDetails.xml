@@ -190,6 +190,7 @@
 					<label>Play</label>
 					<texturefocus border="12" colordiffuse="FFF5F5F5">nc/rounded.png</texturefocus>
 					<texturenofocus border="12" colordiffuse="nc_button_alt">nc/rounded.png</texturenofocus>
+					<onclick condition="String.IsEqual(Window(Home).Property(nc.d.type),movie)">SetProperty(nc.ctx,movie|$INFO[Window(Home).Property(nc.d.id)]||,home)</onclick>
 					<onclick condition="String.IsEqual(Window(Home).Property(nc.d.type),movie)">RunScript(plugin.video.themoviedb.helper,play=movie,tmdb_id=$INFO[Window(Home).Property(nc.d.id)])</onclick>
 					<onleft>203</onleft>
 					<onright>204</onright>
@@ -229,7 +230,9 @@
 					<label>$VAR[NC_PlayLabel]</label>
 					<texturefocus border="12" colordiffuse="FFF5F5F5">nc/rounded.png</texturefocus>
 					<texturenofocus border="12" colordiffuse="nc_button_alt">nc/rounded.png</texturenofocus>
+					<onclick condition="String.IsEqual(Window(Home).Property(nc.d.type),tv) + Skin.HasSetting(nc.trakt) + Integer.IsGreater(Container(51).NumItems,0)">SetProperty(nc.ctx,tv|$INFO[Window(Home).Property(nc.d.id)]|$INFO[Container(51).ListItem.Season]|$INFO[Container(51).ListItem.Episode],home)</onclick>
 					<onclick condition="String.IsEqual(Window(Home).Property(nc.d.type),tv) + Skin.HasSetting(nc.trakt) + Integer.IsGreater(Container(51).NumItems,0)">RunScript(plugin.video.themoviedb.helper,play=tv,tmdb_id=$INFO[Window(Home).Property(nc.d.id)],season=$INFO[Container(51).ListItem.Season],episode=$INFO[Container(51).ListItem.Episode])</onclick>
+					<onclick condition="String.IsEqual(Window(Home).Property(nc.d.type),tv) + ![String.IsEqual(Window(Home).Property(nc.d.type),tv) + Skin.HasSetting(nc.trakt) + Integer.IsGreater(Container(51).NumItems,0)]">SetProperty(nc.ctx,tv|$INFO[Window(Home).Property(nc.d.id)]|1|1,home)</onclick>
 					<onclick condition="String.IsEqual(Window(Home).Property(nc.d.type),tv) + ![String.IsEqual(Window(Home).Property(nc.d.type),tv) + Skin.HasSetting(nc.trakt) + Integer.IsGreater(Container(51).NumItems,0)]">RunScript(plugin.video.themoviedb.helper,play=tv,tmdb_id=$INFO[Window(Home).Property(nc.d.id)],season=1,episode=1)</onclick>
 					<onleft>201</onleft>
 					<onright>202</onright>
@@ -268,8 +271,11 @@
 					<label>Choose Source</label>
 					<texturefocus border="12" colordiffuse="FFF5F5F5">nc/rounded.png</texturefocus>
 					<texturenofocus border="12" colordiffuse="nc_button_alt">nc/rounded.png</texturenofocus>
+					<onclick condition="String.IsEqual(Window(Home).Property(nc.d.type),movie)">SetProperty(nc.ctx,movie|$INFO[Window(Home).Property(nc.d.id)]||,home)</onclick>
 					<onclick condition="String.IsEqual(Window(Home).Property(nc.d.type),movie)">RunScript(plugin.video.themoviedb.helper,play=movie,tmdb_id=$INFO[Window(Home).Property(nc.d.id)],ignore_default=true)</onclick>
+					<onclick condition="String.IsEqual(Window(Home).Property(nc.d.type),tv) + Skin.HasSetting(nc.trakt) + Integer.IsGreater(Container(51).NumItems,0)">SetProperty(nc.ctx,tv|$INFO[Window(Home).Property(nc.d.id)]|$INFO[Container(51).ListItem.Season]|$INFO[Container(51).ListItem.Episode],home)</onclick>
 					<onclick condition="String.IsEqual(Window(Home).Property(nc.d.type),tv) + Skin.HasSetting(nc.trakt) + Integer.IsGreater(Container(51).NumItems,0)">RunScript(plugin.video.themoviedb.helper,play=tv,tmdb_id=$INFO[Window(Home).Property(nc.d.id)],season=$INFO[Container(51).ListItem.Season],episode=$INFO[Container(51).ListItem.Episode],ignore_default=true)</onclick>
+					<onclick condition="String.IsEqual(Window(Home).Property(nc.d.type),tv) + ![String.IsEqual(Window(Home).Property(nc.d.type),tv) + Skin.HasSetting(nc.trakt) + Integer.IsGreater(Container(51).NumItems,0)]">SetProperty(nc.ctx,tv|$INFO[Window(Home).Property(nc.d.id)]|1|1,home)</onclick>
 					<onclick condition="String.IsEqual(Window(Home).Property(nc.d.type),tv) + ![String.IsEqual(Window(Home).Property(nc.d.type),tv) + Skin.HasSetting(nc.trakt) + Integer.IsGreater(Container(51).NumItems,0)]">RunScript(plugin.video.themoviedb.helper,play=tv,tmdb_id=$INFO[Window(Home).Property(nc.d.id)],season=1,episode=1,ignore_default=true)</onclick>
 					<onleft>204</onleft>
 					<onright>203</onright>
@@ -424,6 +430,7 @@
 					<focusedlayout width="424" height="330">
 						<include content="NC_EpisodeTile"><param name="focused" value="true" /></include>
 					</focusedlayout>
+					<onclick>SetProperty(nc.ctx,tv|$INFO[Window(Home).Property(nc.d.id)]|$INFO[ListItem.Season]|$INFO[ListItem.Episode],home)</onclick>
 					<onclick>RunScript(plugin.video.themoviedb.helper,play=tv,tmdb_id=$INFO[Window(Home).Property(nc.d.id)],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])</onclick>
 					<content target="videos">plugin://plugin.video.themoviedb.helper/?info=episodes&amp;tmdb_type=tv&amp;tmdb_id=$INFO[Window(Home).Property(nc.d.id)]&amp;season=$INFO[Container(300).ListItem.Season]&amp;nextpage=false&amp;widget=true</content>
 				</control>
@@ -468,6 +475,7 @@
 							<param name="list" value="1120" />
 						</include>
 					</focusedlayout>
+					<onclick condition="String.IsEqual(ListItem.DBType,movie) + !Skin.HasSetting(nc.movie_info_first)">SetProperty(nc.ctx,movie|$INFO[ListItem.Property(tmdb_id)]||,home)</onclick>
 					<onclick condition="String.IsEqual(ListItem.DBType,movie) + !Skin.HasSetting(nc.movie_info_first)">RunScript(plugin.video.themoviedb.helper,play=movie,tmdb_id=$INFO[ListItem.Property(tmdb_id)])</onclick>
 					<onclick condition="String.IsEqual(ListItem.DBType,movie) + Skin.HasSetting(nc.movie_info_first)">SetProperty(nc.d.type,movie,home)</onclick>
 					<onclick condition="String.IsEqual(ListItem.DBType,movie) + Skin.HasSetting(nc.movie_info_first)">SetProperty(nc.d.id,$INFO[ListItem.Property(tmdb_id)],home)</onclick>
@@ -475,6 +483,7 @@
 					<onclick condition="String.IsEqual(ListItem.DBType,tvshow)">SetProperty(nc.d.type,tv,home)</onclick>
 					<onclick condition="String.IsEqual(ListItem.DBType,tvshow)">SetProperty(nc.d.id,$INFO[ListItem.Property(tmdb_id)],home)</onclick>
 					<onclick condition="String.IsEqual(ListItem.DBType,tvshow)">SetFocus(200)</onclick>
+					<onclick condition="String.IsEqual(ListItem.DBType,episode)">SetProperty(nc.ctx,tv|$INFO[ListItem.Property(tvshow.tmdb_id)]|$INFO[ListItem.Season]|$INFO[ListItem.Episode],home)</onclick>
 					<onclick condition="String.IsEqual(ListItem.DBType,episode)">RunScript(plugin.video.themoviedb.helper,play=tv,tmdb_id=$INFO[ListItem.Property(tvshow.tmdb_id)],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])</onclick>
 					<content target="videos" limit="40">plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;tmdb_type=$INFO[Window(Home).Property(nc.d.type)]&amp;tmdb_id=$INFO[Window(Home).Property(nc.d.id)]&amp;nextpage=false&amp;widget=true</content>
 				</control>

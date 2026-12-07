@@ -1,0 +1,3 @@
+[B]1.0.0[/B]
+- First release: the next-episode card, the Next Episode and Choose Source buttons in the player, and automatic font switching for languages the default font can't show.
+

@@ -141,6 +141,7 @@
 						<aligny>center</aligny>
 						<scroll>true</scroll>
 						<font>font14</font>
+						<selectedcolor>white</selectedcolor>
 						<label>$INFO[ListItem.Label]</label>
 					</control>
 					<control type="textbox">
@@ -283,6 +284,7 @@
 								<aligny>center</aligny>
 								<scroll>true</scroll>
 								<font>font13</font>
+								<selectedcolor>white</selectedcolor>
 								<label>$INFO[ListItem.Label]</label>
 								<shadowcolor>text_shadow</shadowcolor>
 							</control>
@@ -295,6 +297,7 @@
 								<aligny>center</aligny>
 								<scroll>true</scroll>
 								<font>font27</font>
+								<selectedcolor>white</selectedcolor>
 								<label>$INFO[ListItem.Label2]</label>
 								<shadowcolor>text_shadow</shadowcolor>
 							</control>
@@ -471,6 +474,7 @@
 							<top>250</top>
 							<width>444</width>
 							<height>80</height>
+							<selectedcolor>white</selectedcolor>
 							<label>$INFO[ListItem.Label][CR][COLOR grey]$INFO[ListItem.Label2][/COLOR]</label>
 							<font>font37</font>
 							<shadowcolor>text_shadow</shadowcolor>
@@ -577,6 +581,7 @@
 							<top>250</top>
 							<width>444</width>
 							<height>40</height>
+							<selectedcolor>white</selectedcolor>
 							<label>$INFO[ListItem.Label][CR][COLOR grey]$INFO[ListItem.Label2][/COLOR]</label>
 							<font>font37</font>
 							<shadowcolor>text_shadow</shadowcolor>
@@ -684,6 +689,7 @@
 							<top>250</top>
 							<width>444</width>
 							<height>80</height>
+							<selectedcolor>white</selectedcolor>
 							<label>$INFO[ListItem.Label][CR][COLOR grey]$INFO[ListItem.Label2][/COLOR]</label>
 							<font>font37</font>
 							<shadowcolor>text_shadow</shadowcolor>

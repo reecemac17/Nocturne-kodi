@@ -22,6 +22,7 @@
 	<include file="Variables.xml" />
 	<include file="Includes_Nocturne.xml" />
 	<include file="Includes_NocturneVars.xml" />
+	<include file="Includes_NocturnePlayer.xml" />
 	<constant name="DepthDialog">0.50</constant>
 	<constant name="DepthDialog+">0.52</constant>
 	<constant name="DepthDialog-">0.48</constant>
@@ -295,6 +296,7 @@
 						<align>$PARAM[align]</align>
 						<font>$PARAM[font]</font>
 						<aligny>center</aligny>
+						<selectedcolor>white</selectedcolor>
 						<label>$INFO[ListItem.Label]</label>
 						<scroll>true</scroll>
 					</control>
@@ -309,6 +311,7 @@
 						<align>$PARAM[align]</align>
 						<font>$PARAM[font]</font>
 						<aligny>center</aligny>
+						<selectedcolor>white</selectedcolor>
 						<label>$INFO[ListItem.Label]</label>
 						<scroll>true</scroll>
 					</control>
@@ -614,6 +617,7 @@
 						<right>20</right>
 						<aligny>center</aligny>
 						<scroll>true</scroll>
+						<selectedcolor>white</selectedcolor>
 						<label>$INFO[ListItem.Label]</label>
 						<shadowcolor>text_shadow</shadowcolor>
 					</control>
@@ -625,6 +629,7 @@
 						<right>0</right>
 						<align>right</align>
 						<aligny>center</aligny>
+						<selectedcolor>white</selectedcolor>
 						<label>$INFO[ListItem.Label2]</label>
 						<shadowcolor>text_shadow</shadowcolor>
 					</control>
@@ -1686,6 +1691,7 @@
 					<top>190</top>
 					<width>350</width>
 					<height>400</height>
+					<selectedcolor>white</selectedcolor>
 					<label>$INFO[ListItem.Label]</label>
 					<align>center</align>
 				</control>
@@ -1752,6 +1758,7 @@
 					<aligny>center</aligny>
 					<scroll>true</scroll>
 					<font>font14</font>
+					<selectedcolor>white</selectedcolor>
 					<label>$VAR[MediaInfoListLabelVar]</label>
 				</control>
 				<control type="label">
@@ -1761,6 +1768,7 @@
 					<height>65</height>
 					<font>font12</font>
 					<aligny>center</aligny>
+					<selectedcolor>white</selectedcolor>
 					<label>$VAR[MediaInfoListLabel2Var]</label>
 				</control>
 			</focusedlayout>

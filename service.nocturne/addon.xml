@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="service.nocturne" name="Nocturne Helper" version="1.0.0" provider-name="reecemac17">
+	<requires>
+		<import addon="xbmc.python" version="3.0.1"/>
+	</requires>
+	<extension point="xbmc.service" library="service.py"/>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en_GB">Next-episode countdown and helpers for the Nocturne skin.</summary>
+		<description lang="en_GB">Runs alongside the Nocturne skin. When an episode you started from Nocturne nears its end, it shows a "Next episode" card and plays the next one through TMDb Helper. It also powers the Next Episode and Choose Source buttons in the player, and switches Nocturne to a font that covers your language when Kodi uses a language the default font can't show.</description>
+		<disclaimer lang="en_GB">Nocturne Helper does not provide any video content.</disclaimer>
+		<platform>all</platform>
+		<license>GPL-2.0-or-later</license>
+		<forum>https://github.com/reecemac17/Nocturne-kodi/issues</forum>
+		<source>https://github.com/reecemac17/Nocturne-kodi</source>
+		<news>v1.0.0: First release, for Nocturne 1.1.0.</news>
+		<assets>
+			<icon>resources/icon.png</icon>
+			<fanart>resources/fanart.jpg</fanart>
+		</assets>
+	</extension>
+</addon>

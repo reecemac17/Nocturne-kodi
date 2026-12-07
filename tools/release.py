@@ -22,7 +22,7 @@ import zipfile
 from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ADDONS = ['skin.nocturne', 'repository.nocturne']
+ADDONS = ['skin.nocturne', 'service.nocturne', 'repository.nocturne']
 REPO_DIR = os.path.join(ROOT, 'repo')
 ZIPS_DIR = os.path.join(REPO_DIR, 'zips')
 SKIP_NAMES = {'.DS_Store', 'Thumbs.db', '__pycache__'}

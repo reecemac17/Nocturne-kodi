@@ -66,6 +66,26 @@
 					<selected>!Skin.HasSetting(nc.hide_genres)</selected>
 					<onclick>Skin.ToggleSetting(nc.hide_genres)</onclick>
 				</control>
+				<control type="radiobutton" id="641">
+					<label>Show the next-episode card</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(nc.upnext_off)</selected>
+					<onclick>Skin.ToggleSetting(nc.upnext_off)</onclick>
+				</control>
+				<control type="radiobutton" id="642">
+					<label>Play the next episode automatically</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(nc.upnext_noautoplay)</selected>
+					<onclick>Skin.ToggleSetting(nc.upnext_noautoplay)</onclick>
+					<enable>!Skin.HasSetting(nc.upnext_off)</enable>
+				</control>
+				<control type="button" id="643">
+					<label>Show the card before the end</label>
+					<label2>$VAR[NC_UpNextSecs]</label2>
+					<include>DefaultSettingButton</include>
+					<onclick>SetProperty(nc.cmd,upnext_time,home)</onclick>
+					<enable>!Skin.HasSetting(nc.upnext_off) + System.AddonIsEnabled(service.nocturne)</enable>
+				</control>
 				<control type="button" id="637">
 					<label>TMDb Helper settings (Trakt login, players)</label>
 					<include>DefaultSettingButton</include>

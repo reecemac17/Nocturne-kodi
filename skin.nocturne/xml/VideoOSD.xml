@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <window>
-	<onload condition="!Player.PauseEnabled">SetFocus(603)</onload>
+	<onload condition="!Player.PauseEnabled + !$EXP[nc_osd]">SetFocus(603)</onload>
+	<onload condition="$EXP[nc_osd] + Player.PauseEnabled">SetFocus(5101)</onload>
+	<onload condition="$EXP[nc_osd] + !Player.PauseEnabled">SetFocus(5104)</onload>
 	<defaultcontrol always="true">602</defaultcontrol>
 	<depth>DepthOSD</depth>
 	<controls>
@@ -16,9 +18,15 @@
 		</control>
 		<include condition="Skin.HasSetting(touchmode)">TouchBackOSDButton</include>
 		<control type="group">
+			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(1110) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdvideosettings) | Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(osdcmssettings) | Window.IsVisible(1101)]</visible>
+			<include>Animation_BottomSlide</include>
+			<include>NC_PlayerOSD</include>
+		</control>
+		<control type="group">
 			<include>Animation_BottomSlide</include>
 			<bottom>0</bottom>
 			<height>180</height>
+			<visible>!$EXP[nc_osd]</visible>
 			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(1110) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdvideosettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(osdcmssettings) | Window.IsVisible(PVROSDChannels) | Window.IsVisible(pvrchannelguide)]</visible>
 			<animation effect="fade" time="200">VisibleChange</animation>
 			<control type="label">
